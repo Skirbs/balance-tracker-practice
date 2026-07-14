@@ -12,5 +12,63 @@
       <i class="bi bi-wallet"></i>
       <h1>Expense Tracker Lite</h1>
     </header>
+
+    <main>
+      <aside id="sidebar"></aside>
+      <div id="content-body">
+        <form id="create-transaction-form">
+          <button id="add-transaction" type="submit">Add Transaction <i class="bi bi-plus-square-dotted"></i></button>
+
+          <div class="form-input">
+            <label for="new-transaction-title">Title</label>
+            <input id="new-transaction-title" type="text" name="transaction-title" required />
+          </div>
+
+          <div class="form-input">
+            <label for="new-transaction-amount">Amount</label>
+            <input id="new-transaction-amount" type="number" name="transaction-amount" required />
+          </div>
+
+          <div class="selection-div">
+            <fieldset class="form-input">
+              <legend>Type</legend>
+              <div>
+                <input id="new-transaction-type-income" name="transaction-type" type="radio" value="income" required />
+                <label for="new-transaction-type-income">Income</label>
+              </div>
+              <div>
+                <input
+                  id="new-transaction-type-expense"
+                  name="transaction-type"
+                  type="radio"
+                  value="expense"
+                  required />
+                <label for="new-transaction-type-expense">Expense</label>
+              </div>
+            </fieldset>
+
+            <div class="form-input">
+              <label for="new-transaction-category">Category</label>
+              <select id="new-transaction-category" name="transaction-category" required>
+                <option value="food">Food</option>
+                <option value="transportation">Transportation</option>
+                <option value="bills">Bills</option>
+                <option value="shopping">Shopping</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="salary">Salary</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-input">
+            <label for="new-transaction-date">Date</label>
+            <input id="new-transaction-date" type="date" name="transaction-date" required />
+          </div>
+        </form>
+      </div>
+
+      <script src="main.js"></script>
+    </main>
   </body>
 </html>
