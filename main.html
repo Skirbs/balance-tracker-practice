@@ -16,8 +16,7 @@
     <main>
       <aside id="sidebar">
         <form id="create-transaction-form">
-          <button id="add-transaction" type="submit">Add Transaction <i class="bi bi-plus-square-dotted"></i></button>
-
+          <h2>NEW TRANSACTION <i class="bi bi-plus-square-dotted"></i></h2>
           <div class="form-input">
             <label for="new-transaction-title">Title</label>
             <input id="new-transaction-title" type="text" name="transaction-title" required />
@@ -26,23 +25,35 @@
           <div class="form-input">
             <label for="new-transaction-amount">Amount</label>
             <input id="new-transaction-amount" type="number" name="transaction-amount" required />
+            <span>$</span>
           </div>
 
           <div class="selection-div">
             <fieldset class="form-input">
               <legend>Type</legend>
               <div>
-                <input id="new-transaction-type-income" name="transaction-type" type="radio" value="income" required />
-                <label for="new-transaction-type-income">Income</label>
+                <label for="new-transaction-type-income">
+                  <input
+                    id="new-transaction-type-income"
+                    name="transaction-type"
+                    type="radio"
+                    value="income"
+                    required />
+                  <span class="overlay"></span>
+                  Income</label
+                >
               </div>
               <div>
-                <input
-                  id="new-transaction-type-expense"
-                  name="transaction-type"
-                  type="radio"
-                  value="expense"
-                  required />
-                <label for="new-transaction-type-expense">Expense</label>
+                <label for="new-transaction-type-expense">
+                  <input
+                    id="new-transaction-type-expense"
+                    name="transaction-type"
+                    type="radio"
+                    value="expense"
+                    required />
+                  <span class="overlay"></span>
+                  Expense</label
+                >
               </div>
             </fieldset>
 
@@ -64,6 +75,8 @@
             <label for="new-transaction-date">Date</label>
             <input id="new-transaction-date" type="date" name="transaction-date" required />
           </div>
+
+          <button id="add-transaction" type="submit">Add Transaction</button>
         </form>
       </aside>
       <div id="content-body"></div>

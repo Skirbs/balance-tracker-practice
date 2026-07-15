@@ -1,4 +1,13 @@
 /** <- Global setup -> **/
+:root {
+  --primary-color: #5951e2;
+  --primary-color-darker: #3f38c5;
+  --primary-color-darker-transparent: #3f38c573;
+
+  --input-outline: rgba(0, 0, 0, 0.12);
+  --input-outline-selected: rgba(0, 0, 0, 0.2);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -26,6 +35,17 @@ input[type="number"] {
   appearance: textfield;
 }
 
+button,
+select {
+  cursor: pointer;
+}
+button:hover {
+  opacity: 0.9;
+}
+button:active {
+  opacity: 0.7;
+}
+
 /** <- Header -> **/
 header {
   display: flex;
@@ -44,4 +64,101 @@ header i {
 
 header h1 {
   font-size: 1.6rem;
+}
+
+/** <- Main -> **/
+main {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+}
+
+/** <- Sidebar -> **/
+/* TODO: DO the design of transaction */
+#sidebar {
+  width: 40vw;
+  max-width: 400px;
+}
+
+.form-input > label,
+.form-input > legend {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin: 32px 24px;
+}
+
+form h2 {
+  vertical-align: center;
+  color: var(--primary-color);
+  font-size: 1.75rem;
+  text-align: center;
+  text-shadow: 0px 3px 2px var(--primary-color-darker-transparent);
+}
+
+.form-input {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+}
+
+form input,
+form select {
+  outline: none;
+  border: 2px solid var(--input-outline);
+  border-radius: 5px;
+  padding: 6px;
+
+  &:focus {
+    border: 2px solid var(--input-outline-selected);
+  }
+}
+
+#new-transaction-amount {
+  padding-left: 20px;
+}
+#new-transaction-amount + span {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+}
+
+.selection-div {
+  display: flex;
+  justify-content: space-between;
+}
+
+form input[type="radio"] {
+  display: none;
+
+  & + .overlay {
+    display: inline-block;
+    position: relative;
+    transition: background-color 0.1s;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 999px;
+    aspect-ratio: 1/1;
+    height: 1rem;
+  }
+  &:checked + .overlay {
+    border: 2px solid var(--primary-color);
+    background-clip: content-box; /* Clips color at the content edge */
+    background-color: var(--primary-color);
+    padding: 2px;
+  }
+}
+
+form button[type="submit"] {
+  border-radius: 4px;
+  background-color: var(--primary-color);
+  padding: 12px 5px;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
 }
