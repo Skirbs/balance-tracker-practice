@@ -7,7 +7,7 @@
   --primary-color-darker: #3f38c5;
   --primary-color-darker-transparent: #3f38c573;
 
-  --input-outline: rgba(0, 0, 0, 0.12);
+  --input-outline: rgba(0, 0, 0, 0.1);
   --input-outline-selected: rgba(0, 0, 0, 0.2);
 
   --green-light: #e1f8e8;
@@ -59,6 +59,17 @@ button:active {
   opacity: 0.7;
 }
 
+input,
+select {
+  outline: none;
+  border: 2px solid var(--input-outline);
+  border-radius: 8px;
+  padding: 6px;
+
+  &:focus {
+    border: 2px solid var(--input-outline-selected);
+  }
+}
 /** <- Components -> **/
 .card {
   margin: 12px;
@@ -129,18 +140,6 @@ form h2 {
   flex-direction: column;
 }
 
-form input,
-form select {
-  outline: none;
-  border: 2px solid var(--input-outline);
-  border-radius: 5px;
-  padding: 6px;
-
-  &:focus {
-    border: 2px solid var(--input-outline-selected);
-  }
-}
-
 #new-transaction-amount {
   padding-left: 20px;
 }
@@ -191,7 +190,7 @@ form button[type="submit"] {
   width: 100%;
 }
 /* Stats Header */
-.stats-header-overview {
+#stats-header-overview {
   display: flex;
   justify-content: center;
   margin: 12px;
@@ -233,4 +232,38 @@ form button[type="submit"] {
   opacity: 0.4;
   font-weight: bold;
   font-size: 0.8rem;
+}
+
+/* Transaction Action */
+#transaction-action {
+  display: flex;
+  gap: 24px;
+  padding: 20px 16px;
+}
+
+#transaction-action .input-div {
+  display: flex;
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#transaction-action .input-div label {
+  font-weight: bold;
+  font-size: 1rem;
+}
+#transaction-action .input-div input {
+  padding-left: 28px;
+}
+
+#transaction-action .input-div input,
+#transaction-action .input-div select {
+  font-size: 1rem;
+}
+
+#transaction-action .input-div .bi-search {
+  position: absolute;
+  bottom: 10px;
+  left: 8px;
 }

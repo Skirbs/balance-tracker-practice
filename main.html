@@ -79,8 +79,9 @@
           <button id="add-transaction" type="submit">Add Transaction</button>
         </form>
       </aside>
+
       <div id="content-body">
-        <div class="stats-header-overview">
+        <div id="stats-header-overview">
           <div class="card header-stat current-balance">
             <div class="header-stat-heading">
               <i
@@ -95,14 +96,14 @@
               <i class="bi bi-graph-up" style="background-color: var(--green-light); color: var(--green)"></i>
               <h2>Total Income</h2>
             </div>
-            <span>$5,500.00</span>
+            <span style="color: var(--green)">$5,500.00</span>
           </div>
           <div class="card header-stat">
             <div class="header-stat-heading">
               <i class="bi bi-graph-down" style="background-color: var(--red-light); color: var(--red)"></i>
               <h2>Total Expense</h2>
             </div>
-            <span>$5,500.00</span>
+            <span style="color: var(--red)">$5,500.00</span>
           </div>
           <div class="card header-stat">
             <div class="header-stat-heading">
@@ -111,6 +112,40 @@
             </div>
             <span>8</span>
             <span>total</span>
+          </div>
+        </div>
+
+        <div id="transaction-action" class="card">
+          <div class="input-div">
+            <label for="search-input">Search</label>
+            <input id="search-input" type="text" />
+            <i class="bi bi-search"></i>
+          </div>
+          <div class="input-div">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+              <option value="food">Food</option>
+              <option value="transportation">Transportation</option>
+              <option value="bills">Bills</option>
+              <option value="shopping">Shopping</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="salary">Salary</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="input-div">
+            <label for="filter-type">Type</label>
+            <select id="filter-type">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div class="input-div">
+            <label for="sort-by">Sort By</label>
+            <select id="sort-by">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+            </select>
           </div>
         </div>
       </div>
