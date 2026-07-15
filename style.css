@@ -1,11 +1,23 @@
 /** <- Global setup -> **/
 :root {
+  --background: #f5f5f5;
+
+  --primary-color-lighter: #dad9ec;
   --primary-color: #5951e2;
   --primary-color-darker: #3f38c5;
   --primary-color-darker-transparent: #3f38c573;
 
   --input-outline: rgba(0, 0, 0, 0.12);
   --input-outline-selected: rgba(0, 0, 0, 0.2);
+
+  --green-light: #e1f8e8;
+  --green: #0f9f59;
+
+  --red-light: #fce1e2;
+  --red: #de3a44;
+
+  --blue-light: #edf2fe;
+  --blue: #4565f9;
 }
 
 * {
@@ -20,6 +32,7 @@
 body {
   display: flex;
   flex-direction: column;
+  background-color: var(--background);
   min-width: 100vw;
   min-height: 100vh;
 }
@@ -44,6 +57,15 @@ button:hover {
 }
 button:active {
   opacity: 0.7;
+}
+
+/** <- Components -> **/
+.card {
+  margin: 12px;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  background-color: white;
+  padding: 6px;
 }
 
 /** <- Header -> **/
@@ -74,7 +96,6 @@ main {
 }
 
 /** <- Sidebar -> **/
-/* TODO: DO the design of transaction */
 #sidebar {
   width: 40vw;
   max-width: 400px;
@@ -161,4 +182,55 @@ form button[type="submit"] {
   color: white;
   font-weight: bold;
   font-size: 1rem;
+}
+
+/** <- Content Body -> **/
+#content-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+/* Stats Header */
+.stats-header-overview {
+  display: flex;
+  justify-content: center;
+  margin: 12px;
+}
+
+.header-stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 1.5rem;
+  max-width: 250px;
+}
+
+.header-stat-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-stat-heading i {
+  border-radius: 999px;
+  padding: 8px 12px;
+  aspect-ratio: 1/1;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.header-stat-heading h2 {
+  opacity: 0.4;
+  font-size: 0.8rem;
+}
+
+.header-stat span:first-of-type {
+  font-weight: bold;
+  font-size: 1.7rem;
+}
+.header-stat span:nth-of-type(2) {
+  opacity: 0.4;
+  font-weight: bold;
+  font-size: 0.8rem;
 }
