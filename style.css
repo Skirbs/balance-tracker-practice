@@ -293,6 +293,72 @@ form button[type="submit"] {
 }
 
 #transaction-history-logs {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 8px;
   overflow: auto;
+}
+
+#transaction-history-logs .log {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--input-outline);
+  padding-bottom: 12px;
+}
+#transaction-history-logs .log i {
+  border-radius: 999px;
+  padding: 12px;
+}
+
+#transaction-history-logs .log .info {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 24px;
+}
+
+#transaction-history-logs .log .info .text-info h3 {
+  font-size: 1.4rem;
+}
+#transaction-history-logs .log .info .text-info h4 {
+  opacity: 0.5;
+  font-size: 1rem;
+}
+#transaction-history-logs .log .info .text-info .date {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+}
+#transaction-history-logs .log .info .text-info .date {
+  opacity: 0.4;
+  font-size: 0.9rem;
+}
+
+#transaction-history-logs .log .info .balance-change-info {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+#transaction-history-logs .log .info .button-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 12px;
+}
+#transaction-history-logs .log .button-div button {
+  border: 2px;
+  border-radius: 4px;
+  background-color: transparent;
+  padding-block: 5px;
+  padding-right: 10px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+#transaction-history-logs .log .button-div button.delete-log {
+  border: 2px solid var(--red);
+  color: var(--red);
 }
