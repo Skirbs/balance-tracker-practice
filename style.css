@@ -267,3 +267,32 @@ form button[type="submit"] {
   bottom: 10px;
   left: 8px;
 }
+
+/* Transaction History */
+#transaction-history {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 12px;
+}
+
+#transaction-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--input-outline-selected);
+  border-radius: 8px;
+  padding: 12px;
+}
+#transaction-history-heading h2 {
+  font-size: 1.3rem;
+}
+#transaction-history-heading span {
+  opacity: 0.6;
+  font-weight: bold;
+}
+
+#transaction-history-logs {
+  flex: 1;
+  overflow: auto;
+}
