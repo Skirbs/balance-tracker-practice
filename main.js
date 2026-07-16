@@ -1,4 +1,19 @@
-/* New Transaction Feature */
+// * Set Defaults After Loading * //
+window.addEventListener("DOMContentLoaded", () => {
+  const today = new Date();
+
+  // Format to YYYY-MM-DD using local time
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, "0"); // Months are 0-indexed
+  const dd = String(today.getDate()).padStart(2, "0");
+
+  const formattedToday = `${yyyy}-${mm}-${dd}`;
+
+  // Assign the value to the input element
+  document.getElementById("new-transaction-date").value = formattedToday;
+});
+
+//* New Transaction Feature *//
 const form = document.querySelector("#create-transaction-form");
 
 console.log(form);
@@ -16,6 +31,4 @@ form.addEventListener("submit", (e) => {
     date: data["transaction-date"],
     type: data["transaction-type"],
   };
-
-  console.log(formattedData);
 });

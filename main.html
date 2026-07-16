@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
   </head>
+
   <body>
     <header>
       <i class="bi bi-wallet"></i>
@@ -19,12 +20,17 @@
           <h2>NEW TRANSACTION <i class="bi bi-plus-square-dotted"></i></h2>
           <div class="form-input">
             <label for="new-transaction-title">Title</label>
-            <input id="new-transaction-title" type="text" name="transaction-title" required />
+            <input
+              id="new-transaction-title"
+              type="text"
+              name="transaction-title"
+              placeholder="eg. Salary, Groceries"
+              required />
           </div>
 
           <div class="form-input">
             <label for="new-transaction-amount">Amount</label>
-            <input id="new-transaction-amount" type="number" name="transaction-amount" required />
+            <input id="new-transaction-amount" type="number" name="transaction-amount" placeholder="0.00" required />
             <span>$</span>
           </div>
 
@@ -38,6 +44,7 @@
                     name="transaction-type"
                     type="radio"
                     value="income"
+                    checked
                     required />
                   <span class="overlay"></span>
                   Income</label
