@@ -1,5 +1,5 @@
 // * Set Defaults After Loading * //
-window.addEventListener("DOMContentLoaded", () => {
+function setDateDefault() {
   const today = new Date();
 
   // Format to YYYY-MM-DD using local time
@@ -11,12 +11,19 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // Assign the value to the input element
   document.getElementById("new-transaction-date").value = formattedToday;
+}
+window.addEventListener("DOMContentLoaded", () => {
+  setDateDefault();
 });
 
 //* New Transaction Feature *//
+const transactions = [];
+
+const transactionCountSpan = document.querySelector("#transaction-count");
+
+/* Form */
 const form = document.querySelector("#create-transaction-form");
 
-console.log(form);
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -31,4 +38,46 @@ form.addEventListener("submit", (e) => {
     date: data["transaction-date"],
     type: data["transaction-type"],
   };
+
+  transactions.push(formattedData);
+  console.log(transactions);
+
+  form.reset();
+
+  addTransactionUI(formattedData);
+  transactionCountSpan.textContent = `${transactions.length} Transactions`;
+  setDateDefault();
 });
+
+/* Update Ui */
+const historyLogsHistory = document.querySelector("#transaction-history-logs");
+const formatter = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+function addTransactionUI(transaction) {
+  const transactionDate = new Date(transaction.date);
+  const formattedDate = transactionDate.toLocaleDateString("default", {year: "numeric", month: "long", day: "numeric"});
+
+  const formattedBalanceChange = `${transaction.type == "income" ? "+" : "-"}$${formatter.format(transaction.amount)}`;
+
+  historyLogsHistory.innerHTML += `
+            <li class="log">
+              <i class="bi bi-graph-${transaction.type == "income" ? "up" : "down"}" style="background-color: var(--${transaction.type == "income" ? "green" : "red"}-light); color: var(--${transaction.type == "income" ? "green" : "red"})"></i>
+              <div class="info">
+                <div class="text-info">
+                  <h3>${transaction.title}</h3>
+                  <h4>${transaction.category}</h4>
+                  <span class="date">${formattedDate}</span>
+                </div>
+                <div class="balance-change-info" style="color: var(--${transaction.type == "income" ? "green" : "red"})">${formattedBalanceChange}</div>
+              </div>
+              <div class="button-div">
+                <button class="delete-log">
+                  <i class="bi bi-trash"></i>
+                  Delete
+                </button>
+              </div>
+            </li>`;
+}
