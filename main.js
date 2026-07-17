@@ -12,14 +12,29 @@ function setDateDefault() {
   // Assign the value to the input element
   document.getElementById("new-transaction-date").value = formattedToday;
 }
+
 window.addEventListener("DOMContentLoaded", () => {
   setDateDefault();
+  loadTransactionHisory();
 });
 
 //* New Transaction Feature *//
-const transactions = [];
-
+/* Transaction variables */
+const transactions = JSON.parse(localStorage.getItem("transactions-history")) || [];
 const transactionCountSpan = document.querySelector("#transaction-count");
+
+/* Save & Load */
+function saveTransactionHistory() {
+  localStorage.setItem("transactions-history", JSON.stringify(transactions));
+}
+
+function loadTransactionHisory() {
+  for (let i = 0; i < transactions.length; i++) {
+    addTransactionUI(transactions[i]);
+  }
+
+  transactionCountSpan.textContent = `${transactions.length} Transactions`;
+}
 
 /* Form */
 const form = document.querySelector("#create-transaction-form");
@@ -40,7 +55,7 @@ form.addEventListener("submit", (e) => {
   };
 
   transactions.push(formattedData);
-  console.log(transactions);
+  saveTransactionHistory();
 
   form.reset();
 
