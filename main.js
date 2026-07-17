@@ -16,6 +16,14 @@ function setDateDefault() {
 window.addEventListener("DOMContentLoaded", () => {
   setDateDefault();
   loadTransactionHisory();
+  updateStats();
+});
+
+// * Utilities * //
+/* formatter */
+const formatter = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
 });
 
 //* New Transaction Feature *//
@@ -23,7 +31,7 @@ window.addEventListener("DOMContentLoaded", () => {
 const transactions = JSON.parse(localStorage.getItem("transactions-history")) || [];
 const transactionCountSpan = document.querySelector("#transaction-count");
 
-/* Save & Load */
+/* Save & Load History */
 function saveTransactionHistory() {
   localStorage.setItem("transactions-history", JSON.stringify(transactions));
 }
@@ -56,6 +64,7 @@ form.addEventListener("submit", (e) => {
 
   transactions.push(formattedData);
   saveTransactionHistory();
+  updateStats();
 
   form.reset();
 
@@ -66,10 +75,6 @@ form.addEventListener("submit", (e) => {
 
 /* Update Ui */
 const historyLogsHistory = document.querySelector("#transaction-history-logs");
-const formatter = new Intl.NumberFormat("en-US", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
 
 function addTransactionUI(transaction) {
   const transactionDate = new Date(transaction.date);
@@ -95,4 +100,45 @@ function addTransactionUI(transaction) {
                 </button>
               </div>
             </li>`;
+}
+
+// * Stats * //
+/* Elements */
+const currentBalanceStatsCounter = document.querySelector("#current-balance-stats .stats-count");
+const totalIncomeStatsCounter = document.querySelector("#total-income-stats .stats-count");
+const totalExpenseStatsCounter = document.querySelector("#total-expense-stats .stats-count");
+const transactionCountStatsCounter = document.querySelector("#transaction-count-stats .stats-count");
+
+/* Update Stats */
+function updateStats() {
+  /* Current Balance */
+  const currentBalanceStats = transactions.reduce(
+    (sum, curr) => sum + parseInt(curr.amount) * (curr.type == "income" ? 1 : -1),
+    0,
+  );
+
+  if (currentBalanceStats < 0) {
+    currentBalanceStatsCounter.textContent = "-$" + formatter.format(Math.abs(currentBalanceStats));
+  } else {
+    currentBalanceStatsCounter.textContent = "$" + formatter.format(currentBalanceStats);
+  }
+
+  /* Total Income */
+  const totalIncomeStats = transactions.reduce(
+    (sum, curr) => sum + parseInt(curr.amount) * (curr.type == "income" ? 1 : 0),
+    0,
+  );
+
+  totalIncomeStatsCounter.textContent = "$" + formatter.format(totalIncomeStats);
+
+  /* Total Expense */
+  const totalExpenseStats = transactions.reduce(
+    (sum, curr) => sum + parseInt(curr.amount) * (curr.type == "expense" ? 1 : 0),
+    0,
+  );
+
+  totalExpenseStatsCounter.textContent = "$" + formatter.format(totalExpenseStats);
+
+  /* Transaction Count */
+  transactionCountStatsCounter.textContent = transactions.length;
 }
