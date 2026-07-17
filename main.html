@@ -89,35 +89,35 @@
 
       <div id="content-body">
         <div id="stats-header-overview">
-          <div class="card header-stat current-balance">
+          <div id="current-balance-stats" class="card header-stat">
             <div class="header-stat-heading">
               <i
                 class="bi bi-wallet2"
                 style="background-color: var(--primary-color-lighter); color: var(--primary-color)"></i>
               <h2>Current balance</h2>
             </div>
-            <span>$5,500.00</span>
+            <span class="stats-count">...</span>
           </div>
-          <div class="card header-stat total-income">
+          <div id="total-income-stats" class="card header-stat">
             <div class="header-stat-heading">
               <i class="bi bi-graph-up" style="background-color: var(--green-light); color: var(--green)"></i>
               <h2>Total Income</h2>
             </div>
-            <span style="color: var(--green)">$5,500.00</span>
+            <span class="stats-count" style="color: var(--green)">$5,500.00</span>
           </div>
-          <div class="card header-stat">
+          <div id="total-expense-stats" class="card header-stat">
             <div class="header-stat-heading">
               <i class="bi bi-graph-down" style="background-color: var(--red-light); color: var(--red)"></i>
               <h2>Total Expense</h2>
             </div>
-            <span style="color: var(--red)">$5,500.00</span>
+            <span class="stats-count" style="color: var(--red)">$5,500.00</span>
           </div>
-          <div class="card header-stat">
+          <div id="transaction-count-stats" class="card header-stat">
             <div class="header-stat-heading">
               <i class="bi bi-card-list" style="background-color: var(--blue-light); color: var(--blue)"></i>
               <h2>Transaction</h2>
             </div>
-            <span>8</span>
+            <span class="stats-count">8</span>
             <span>total</span>
           </div>
         </div>
@@ -159,7 +159,7 @@
         <div id="transaction-history" class="card">
           <div id="transaction-history-heading">
             <h2>Transaction</h2>
-            <span id="transaction-count">0 Transactions</span>
+            <span id="transaction-count">...</span>
           </div>
           <ul id="transaction-history-logs"></ul>
         </div>

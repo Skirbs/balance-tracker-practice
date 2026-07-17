@@ -225,9 +225,10 @@ form button[type="submit"] {
   font-size: 0.8rem;
 }
 
-.header-stat span:first-of-type {
+.header-stat .stats-count {
   font-weight: bold;
   font-size: 1.7rem;
+  overflow: auto;
 }
 .header-stat span:nth-of-type(2) {
   opacity: 0.4;
