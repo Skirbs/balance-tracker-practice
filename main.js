@@ -167,7 +167,14 @@ function updateLogResults() {
     );
   }
 
-  categoryFilteredTransaction.forEach((transaction) => {
+  /* Type Filter */
+  const typeFilterValue = typeFilterElement.value;
+  let typeFilteredTransaction = categoryFilteredTransaction;
+  if (typeFilterValue != "all") {
+    typeFilteredTransaction = categoryFilteredTransaction.filter((transaction) => transaction.type === typeFilterValue);
+  }
+
+  typeFilteredTransaction.forEach((transaction) => {
     addTransactionUI(transaction);
   });
 }
@@ -179,3 +186,7 @@ searchInputElement.addEventListener("input", updateLogResults);
 /* Category Filter */
 const categoryFilterElement = document.querySelector("#filter-category");
 categoryFilterElement.addEventListener("change", updateLogResults);
+
+/* Category Filter */
+const typeFilterElement = document.querySelector("#filter-type");
+typeFilterElement.addEventListener("change", updateLogResults);
