@@ -37,6 +37,7 @@ function saveTransactionHistory() {
 }
 
 function loadTransactionHistory() {
+  deleteTransactionUI();
   for (let i = 0; i < transactions.length; i++) {
     addTransactionUI(transactions[i]);
   }
@@ -64,7 +65,7 @@ form.addEventListener("submit", (e) => {
     type: data["transaction-type"],
   };
 
-  transactions.push(formattedData);
+  transactions.unshift(formattedData);
 
   form.reset();
   setDateDefault();
