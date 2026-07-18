@@ -148,18 +148,21 @@ function updateStats() {
 }
 
 // * Transaction Actions * //
+/* Final Result */
 
-/* Search */
-const searchInputElement = document.querySelector("#search-input");
-searchInputElement.addEventListener("input", updateSearch);
-
-function updateSearch() {
-  /* Search Functionality */
+function updateLogResults() {
   deleteTransactionUI();
+
+  /* Search Functionality */
   const searchedTransaction = transactions.filter((transaction) =>
-    transaction.title.includes(searchInputElement.value),
+    transaction.title.toLowerCase().includes(searchInputElement.value.toLowerCase()),
   );
+
   searchedTransaction.forEach((transaction) => {
     addTransactionUI(transaction);
   });
 }
+
+/* Search */
+const searchInputElement = document.querySelector("#search-input");
+searchInputElement.addEventListener("input", updateLogResults);
