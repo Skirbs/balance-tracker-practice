@@ -49,6 +49,7 @@ const form = document.querySelector("#create-transaction-form");
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+  const dateObj = new Date();
 
   const formData = new FormData(e.target);
 
@@ -59,6 +60,7 @@ form.addEventListener("submit", (e) => {
     amount: data["transaction-amount"],
     category: data["transaction-category"],
     date: data["transaction-date"],
+    timeMade: dateObj.getTime(),
     type: data["transaction-type"],
   };
 
