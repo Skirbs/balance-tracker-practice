@@ -15,7 +15,7 @@ function setDateDefault() {
 
 window.addEventListener("DOMContentLoaded", () => {
   setDateDefault();
-  loadTransactionHisory();
+  loadTransactionHistory();
   updateStats();
 });
 
