@@ -36,7 +36,7 @@ function saveTransactionHistory() {
   localStorage.setItem("transactions-history", JSON.stringify(transactions));
 }
 
-function loadTransactionHisory() {
+function loadTransactionHistory() {
   for (let i = 0; i < transactions.length; i++) {
     addTransactionUI(transactions[i]);
   }
@@ -72,7 +72,7 @@ form.addEventListener("submit", (e) => {
   saveTransactionHistory();
   updateStats();
   searchInputElement.value = "";
-  loadTransactionHisory();
+  loadTransactionHistory();
 });
 
 /* Update Ui */
