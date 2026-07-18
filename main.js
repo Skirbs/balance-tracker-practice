@@ -50,21 +50,26 @@ const form = document.querySelector("#create-transaction-form");
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  const dateObj = new Date();
-
   const formData = new FormData(e.target);
-
   const data = Object.fromEntries(formData.entries());
+
+  const timeMadeDate = new Date();
+  const timeMade = timeMadeDate.getTime();
+
+  const timeTransactionDate = new Date(data["transaction-date"]);
+  const timeTransaction = timeTransactionDate.getTime();
+
   const formattedData = {
     id: Math.random().toString(16).slice(2, -1),
     title: data["transaction-title"],
     amount: data["transaction-amount"],
     category: data["transaction-category"],
-    date: data["transaction-date"],
-    timeMade: dateObj.getTime(),
     type: data["transaction-type"],
+    timeMade,
+    timeTransaction,
   };
 
+  console.log(formattedData);
   transactions.unshift(formattedData);
 
   form.reset();
@@ -80,7 +85,7 @@ form.addEventListener("submit", (e) => {
 const historyLogsHistory = document.querySelector("#transaction-history-logs");
 
 function addTransactionUI(transaction) {
-  const transactionDate = new Date(transaction.date);
+  const transactionDate = new Date(transaction.timeTransaction);
   const formattedDate = transactionDate.toLocaleDateString("default", {year: "numeric", month: "long", day: "numeric"});
 
   const formattedBalanceChange = `${transaction.type == "income" ? "+" : "-"}$${formatter.format(transaction.amount)}`;
