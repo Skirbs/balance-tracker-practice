@@ -63,14 +63,14 @@ form.addEventListener("submit", (e) => {
   };
 
   transactions.push(formattedData);
-  saveTransactionHistory();
-  updateStats();
 
   form.reset();
-
-  addTransactionUI(formattedData);
-  transactionCountSpan.textContent = `${transactions.length} Transactions`;
   setDateDefault();
+
+  saveTransactionHistory();
+  updateStats();
+  searchInputElement.value = "";
+  loadTransactionHisory();
 });
 
 /* Update Ui */
@@ -100,6 +100,10 @@ function addTransactionUI(transaction) {
                 </button>
               </div>
             </li>`;
+}
+
+function deleteTransactionUI() {
+  historyLogsHistory.innerHTML = "";
 }
 
 // * Stats * //
@@ -141,4 +145,21 @@ function updateStats() {
 
   /* Transaction Count */
   transactionCountStatsCounter.textContent = transactions.length;
+}
+
+// * Transaction Actions * //
+
+/* Search */
+const searchInputElement = document.querySelector("#search-input");
+searchInputElement.addEventListener("input", updateSearch);
+
+function updateSearch() {
+  /* Search Functionality */
+  deleteTransactionUI();
+  const searchedTransaction = transactions.filter((transaction) =>
+    transaction.title.includes(searchInputElement.value),
+  );
+  searchedTransaction.forEach((transaction) => {
+    addTransactionUI(transaction);
+  });
 }
