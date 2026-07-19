@@ -69,7 +69,6 @@ form.addEventListener("submit", (e) => {
     timeTransaction,
   };
 
-  console.log(formattedData);
   transactions.unshift(formattedData);
 
   form.reset();
@@ -229,6 +228,7 @@ function updateLogResults() {
   typeFilteredTransaction.forEach((transaction) => {
     addTransactionUI(transaction);
   });
+  transactionCountSpan.textContent = `${typeFilteredTransaction.length} Transactions`;
 }
 
 /* Clear Input */
