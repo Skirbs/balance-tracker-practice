@@ -182,6 +182,54 @@ function updateLogResults() {
     typeFilteredTransaction = categoryFilteredTransaction.filter((transaction) => transaction.type === typeFilterValue);
   }
 
+  /* Sort By */
+  const sortByValue = sortSelectElement.value;
+  let finalResult = typeFilteredTransaction;
+
+  console.log(sortByValue);
+
+  switch (sortByValue) {
+    case "newest-date":
+      finalResult = finalResult.sort((a, b) => b.timeMade - a.timeMade);
+      break;
+    case "oldest-date":
+      finalResult = finalResult.sort((a, b) => a.timeMade - b.timeMade);
+      break;
+    case "newest-transaction":
+      finalResult = finalResult.sort((a, b) => b.timeTransaction - a.timeTransaction);
+      break;
+    case "oldest-transaction":
+      finalResult = finalResult.sort((a, b) => a.timeTransaction - b.timeTransaction);
+      break;
+    case "newest-transaction":
+      finalResult = finalResult.sort((a, b) => b.timeTransaction - a.timeTransaction);
+      break;
+    case "oldest-transaction":
+      finalResult = finalResult.sort((a, b) => a.timeTransaction - b.timeTransaction);
+      break;
+    case "alphabetical-ascending":
+      finalResult = finalResult.sort((a, b) => a.title.localeCompare(b.title));
+      break;
+    case "alphabetical-descending":
+      finalResult = finalResult.sort((a, b) => b.title.localeCompare(a.title));
+      break;
+    case "cash-ascending":
+      finalResult = finalResult.sort(
+        (a, b) => b.amount * (b.type == "income" ? 1 : -1) - a.amount * (a.type == "income" ? 1 : -1),
+      );
+      break;
+    case "cash-descending":
+      finalResult = finalResult.sort(
+        (a, b) => a.amount * (a.type == "income" ? 1 : -1) - b.amount * (b.type == "income" ? 1 : -1),
+      );
+      break;
+
+    // TODO: Restart back to default when new transaction
+    // TODO: ANIMATIONSSLKSFDJS
+    default:
+      break;
+  }
+
   typeFilteredTransaction.forEach((transaction) => {
     addTransactionUI(transaction);
   });
@@ -198,3 +246,7 @@ categoryFilterElement.addEventListener("change", updateLogResults);
 /* Category Filter */
 const typeFilterElement = document.querySelector("#filter-type");
 typeFilterElement.addEventListener("change", updateLogResults);
+
+/* Sort */
+const sortSelectElement = document.querySelector("#sort-by");
+sortSelectElement.addEventListener("change", updateLogResults);
