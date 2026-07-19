@@ -28,7 +28,7 @@ const formatter = new Intl.NumberFormat("en-US", {
 
 //* New Transaction Feature *//
 /* Transaction variables */
-const transactions = JSON.parse(localStorage.getItem("transactions-history")) || [];
+let transactions = JSON.parse(localStorage.getItem("transactions-history")) || [];
 const transactionCountSpan = document.querySelector("#transaction-count");
 
 /* Save & Load History */
@@ -101,7 +101,7 @@ function addTransactionUI(transaction) {
                 <div class="balance-change-info" style="color: var(--${transaction.type == "income" ? "green" : "red"})">${formattedBalanceChange}</div>
               </div>
               <div class="button-div">
-                <button class="delete-log">
+                <button class="delete-log" onclick="deleteLog('${transaction.id}')">
                   <i class="bi bi-trash"></i>
                   Delete
                 </button>
@@ -254,3 +254,11 @@ typeFilterElement.addEventListener("change", updateLogResults);
 /* Sort */
 const sortSelectElement = document.querySelector("#sort-by");
 sortSelectElement.addEventListener("change", updateLogResults);
+
+// * DELETE * //
+function deleteLog(id) {
+  transactions = transactions.filter((log) => log.id != id);
+  updateLogResults();
+  saveTransactionHistory();
+  updateStats();
+}
