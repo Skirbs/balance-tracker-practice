@@ -224,8 +224,6 @@ function updateLogResults() {
       );
       break;
 
-    // TODO: Restart back to default when new transaction
-    // TODO: ANIMATIONSSLKSFDJS
     default:
       break;
   }
