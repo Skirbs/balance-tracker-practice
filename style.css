@@ -310,6 +310,11 @@ form button[type="submit"] {
   gap: 12px;
   border-bottom: 1px solid var(--input-outline);
   padding-bottom: 12px;
+
+  &.fadeIn {
+    position: relative;
+    animation: logFadeIn 0.3s;
+  }
 }
 #transaction-history-logs .log i {
   border-radius: 999px;
@@ -364,4 +369,17 @@ form button[type="submit"] {
 #transaction-history-logs .log .button-div button.delete-log {
   border: 2px solid var(--red);
   color: var(--red);
+}
+
+/** <- Animations -> **/
+@keyframes logFadeIn {
+  0% {
+    left: -100px;
+    opacity: 0;
+  }
+
+  100% {
+    left: 0px;
+    opacity: 1;
+  }
 }
