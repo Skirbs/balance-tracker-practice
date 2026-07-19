@@ -61,7 +61,7 @@ form.addEventListener("submit", (e) => {
 
   const formattedData = {
     id: Math.random().toString(16).slice(2, -1),
-    title: data["transaction-title"],
+    title: data["transaction-title"].trim(),
     amount: data["transaction-amount"],
     category: data["transaction-category"],
     type: data["transaction-type"],
@@ -163,7 +163,7 @@ function updateLogResults() {
 
   /* Search Functionality */
   const searchedTransaction = transactions.filter((transaction) =>
-    transaction.title.toLowerCase().includes(searchInputElement.value.toLowerCase()),
+    transaction.title.toLowerCase().includes(searchInputElement.value.trim().toLowerCase()),
   );
 
   /* Category Filter Functionality */
@@ -185,8 +185,6 @@ function updateLogResults() {
   /* Sort By */
   const sortByValue = sortSelectElement.value;
   let finalResult = typeFilteredTransaction;
-
-  console.log(sortByValue);
 
   switch (sortByValue) {
     case "newest-date":
