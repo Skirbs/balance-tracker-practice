@@ -226,7 +226,6 @@ function updateLogResults(formSubmit = false) {
   }
 
   typeFilteredTransaction.forEach((transaction, i) => {
-    console.log(formSubmit);
     addTransactionUI(transaction, formSubmit && i == 0);
   });
   transactionCountSpan.textContent = `${typeFilteredTransaction.length} Transactions`;
