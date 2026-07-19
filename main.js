@@ -39,7 +39,7 @@ function saveTransactionHistory() {
 function loadTransactionHistory() {
   deleteTransactionUI();
   for (let i = 0; i < transactions.length; i++) {
-    addTransactionUI(transactions[i]);
+    addTransactionUI(transactions[i], true);
   }
 
   transactionCountSpan.textContent = `${transactions.length} Transactions`;
@@ -69,7 +69,6 @@ form.addEventListener("submit", (e) => {
     timeTransaction,
   };
 
-  console.log(formattedData);
   transactions.unshift(formattedData);
 
   form.reset();
@@ -78,20 +77,20 @@ form.addEventListener("submit", (e) => {
   saveTransactionHistory();
   updateStats();
   clearActions();
-  updateLogResults();
+  updateLogResults(true);
 });
 
 /* Update Ui */
 const historyLogsHistory = document.querySelector("#transaction-history-logs");
 
-function addTransactionUI(transaction) {
+function addTransactionUI(transaction, isFirst = false) {
   const transactionDate = new Date(transaction.timeTransaction);
   const formattedDate = transactionDate.toLocaleDateString("default", {year: "numeric", month: "long", day: "numeric"});
 
   const formattedBalanceChange = `${transaction.type == "income" ? "+" : "-"}$${formatter.format(transaction.amount)}`;
 
   historyLogsHistory.innerHTML += `
-            <li class="log">
+            <li class="log${isFirst ? " fadeIn" : ""}">
               <i class="bi bi-graph-${transaction.type == "income" ? "up" : "down"}" style="background-color: var(--${transaction.type == "income" ? "green" : "red"}-light); color: var(--${transaction.type == "income" ? "green" : "red"})"></i>
               <div class="info">
                 <div class="text-info">
@@ -158,7 +157,7 @@ function updateStats() {
 // * Transaction Actions * //
 /* Final Result */
 
-function updateLogResults() {
+function updateLogResults(formSubmit = false) {
   deleteTransactionUI();
 
   /* Search Functionality */
@@ -226,8 +225,9 @@ function updateLogResults() {
       break;
   }
 
-  typeFilteredTransaction.forEach((transaction) => {
-    addTransactionUI(transaction);
+  typeFilteredTransaction.forEach((transaction, i) => {
+    console.log(formSubmit);
+    addTransactionUI(transaction, formSubmit && i == 0);
   });
 }
 
@@ -241,16 +241,16 @@ function clearActions() {
 
 /* Search */
 const searchInputElement = document.querySelector("#search-input");
-searchInputElement.addEventListener("input", updateLogResults);
+searchInputElement.addEventListener("input", () => updateLogResults(false));
 
 /* Category Filter */
 const categoryFilterElement = document.querySelector("#filter-category");
-categoryFilterElement.addEventListener("change", updateLogResults);
+categoryFilterElement.addEventListener("change", () => updateLogResults(false));
 
 /* Category Filter */
 const typeFilterElement = document.querySelector("#filter-type");
-typeFilterElement.addEventListener("change", updateLogResults);
+typeFilterElement.addEventListener("change", () => updateLogResults(false));
 
 /* Sort */
 const sortSelectElement = document.querySelector("#sort-by");
-sortSelectElement.addEventListener("change", updateLogResults);
+sortSelectElement.addEventListener("change", () => updateLogResults(false));
