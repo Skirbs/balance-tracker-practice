@@ -77,8 +77,8 @@ form.addEventListener("submit", (e) => {
 
   saveTransactionHistory();
   updateStats();
-  searchInputElement.value = "";
-  loadTransactionHistory();
+  clearActions();
+  updateLogResults();
 });
 
 /* Update Ui */
@@ -229,6 +229,14 @@ function updateLogResults() {
   typeFilteredTransaction.forEach((transaction) => {
     addTransactionUI(transaction);
   });
+}
+
+/* Clear Input */
+function clearActions() {
+  searchInputElement.value = "";
+  categoryFilterElement.value = "all";
+  typeFilterElement.value = "all";
+  sortSelectElement.value = "newest-date";
 }
 
 /* Search */
